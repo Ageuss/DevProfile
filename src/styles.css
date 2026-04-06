@@ -1,11 +1,45 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
-html, body { height: 100%; }
-body, html {
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif !important;
+:root {
+  --neon-teal: rgba(0, 255, 204, 1);
+  --neon-purple: rgba(153, 51, 255, 1);
+  --dark-surface: rgba(30, 30, 30, 0.8);
+  --dark-bg-start: #0f172a;
+  --dark-bg-end: #020617;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
 }
-body {
+
+html, body { 
+  height: 100%; 
   margin: 0;
-  background-color: #181a1b;
-  color: #f1f1f1;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: 'Inter', sans-serif !important;
+  background: linear-gradient(135deg, var(--dark-bg-start) 0%, var(--dark-bg-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-bg-end);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dark-surface);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-teal);
 }

@@ -3,11 +3,13 @@ import { Router } from '@angular/router';
 import { RouterOutlet } from '@angular/router';
 import { NgIf, NgTemplateOutlet } from '@angular/common';
 import { PortfolioMenuComponent } from './portfolio-menu/portfolio-menu.component';
+import { AboutMeComponent } from './about-me/about-me.component';
+import { ExperiencesComponent } from './experiences/experiences.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, PortfolioMenuComponent, NgIf, NgTemplateOutlet],
+  imports: [RouterOutlet, PortfolioMenuComponent, NgIf, NgTemplateOutlet, AboutMeComponent, ExperiencesComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

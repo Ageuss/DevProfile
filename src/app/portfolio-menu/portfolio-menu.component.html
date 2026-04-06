@@ -1,5 +1,5 @@
 <mat-toolbar color="primary" class="toolbar">
-  <span class="logo">{{ nome }}</span>
+  <span class="logo" routerLink="/">{{ nome }}</span>
   <span class="spacer"></span>
 
   <!-- Menu para desktop -->
@@ -7,16 +7,18 @@
     <button mat-button routerLink="/sobre-mim">Sobre Mim</button>
     <button mat-button routerLink="/experiencias">Experiências</button>
     <button mat-button routerLink="/competencias">Competências</button>
+    <button mat-button routerLink="/projetos">Projetos</button>
   </nav>
 
   <!-- Menu hamburguer para mobile -->
   <button mat-icon-button [matMenuTriggerFor]="menu" class="menu-mobile">
     <mat-icon>menu</mat-icon>
   </button>
-  <mat-menu #menu="matMenu">
+  <mat-menu #menu="matMenu" class="custom-menu-panel" xPosition="before">
     <button mat-menu-item routerLink="/sobre-mim">Sobre Mim</button>
     <button mat-menu-item routerLink="/experiencias">Experiências</button>
     <button mat-menu-item routerLink="/competencias">Competências</button>
+    <button mat-menu-item routerLink="/projetos">Projetos</button>
   </mat-menu>
 </mat-toolbar>
 

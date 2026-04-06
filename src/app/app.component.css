@@ -1,39 +1,201 @@
-/* Perfil centralizado na tela inicial */
-.perfil {
-	text-align: center;
-	margin: 20px auto;
-	padding: 0 15px;
-	max-width: 600px;
+/* ============================================
+   SPLIT LAYOUT - Desktop: two columns
+   ============================================ */
+.split-layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  gap: 0;
 }
 
-.perfil img {
-	width: 120px;
-	height: 120px;
-	border-radius: 50%;
-	object-fit: cover;
-	margin-bottom: 10px;
+/* Left Column - sticky, scrollable inner */
+.left-column {
+  width: 42%;
+  min-width: 340px;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid rgba(0, 255, 204, 0.08);
+  background: linear-gradient(160deg, rgba(15,23,42,0.95) 0%, rgba(2,6,23,0.98) 100%);
+  scrollbar-width: thin;
+}
+
+/* Right Column - scrollable */
+.right-column {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+  background: rgba(2, 6, 23, 0.5);
+  scrollbar-width: thin;
+}
+
+/* ============================================
+   PERFIL - Hero Section
+   ============================================ */
+.perfil {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem 0 1.5rem;
+}
+
+/* Glowing Ring Container */
+.perfil-img-container {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--neon-teal), var(--neon-purple));
+  box-shadow:
+    0 0 24px rgba(0, 255, 204, 0.55),
+    0 0 60px rgba(0, 255, 204, 0.2),
+    inset 0 0 12px rgba(0, 255, 204, 0.1);
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(0,255,204,0.55), 0 0 60px rgba(0,255,204,0.2); }
+  50%       { box-shadow: 0 0 40px rgba(0,255,204,0.8), 0 0 90px rgba(153,51,255,0.35); }
+}
+
+.perfil-img-container img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border: 3px solid #0f172a;
+}
+
+/* Name & Role */
+.perfil h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
 }
 
 .profissao {
-	font-weight: bold;
-	margin: 5px 0 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--neon-teal);
+  margin: 0 0 0.6rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.perfil a {
-	color: #1976d2;
-	text-decoration: none;
-}
-.perfil a:hover {
-	text-decoration: underline;
-	color: #1565c0;
-	background: #e3f2fd;
-	border-radius: 3px;
-	transition: background 0.2s, color 0.2s;
+.tagline {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+  font-style: italic;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-@media (max-width: 768px) {
-	.perfil img {
-		width: 100px;
-		height: 100px;
-	}
+/* ============================================
+   CONTACT GRID
+   ============================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  width: 100%;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.contact-btn.neon-teal {
+  background: rgba(0, 255, 204, 0.08);
+  border-color: rgba(0, 255, 204, 0.3);
+  color: var(--neon-teal);
+}
+.contact-btn.neon-teal:hover {
+  background: rgba(0, 255, 204, 0.18);
+  box-shadow: 0 0 18px rgba(0, 255, 204, 0.4);
+  transform: translateY(-2px);
+}
+
+.contact-btn.neon-purple {
+  background: rgba(153, 51, 255, 0.08);
+  border-color: rgba(153, 51, 255, 0.3);
+  color: #bf80ff;
+}
+.contact-btn.neon-purple:hover {
+  background: rgba(153, 51, 255, 0.18);
+  box-shadow: 0 0 18px rgba(153, 51, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   DOWNLOAD CV BUTTON
+   ============================================ */
+.download-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, var(--neon-teal), var(--neon-purple));
+  color: #0f172a;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 24px rgba(0,255,204,0.35), 0 4px 16px rgba(153,51,255,0.2);
+  margin-bottom: 0.5rem;
+}
+
+.download-cv:hover {
+  box-shadow: 0 0 40px rgba(0,255,204,0.6), 0 8px 24px rgba(153,51,255,0.4);
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ============================================
+   RESPONSIVE - Mobile stacks vertically
+   ============================================ */
+@media (max-width: 900px) {
+  .split-layout {
+    flex-direction: column;
+  }
+  .left-column {
+    width: 100%;
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 255, 204, 0.08);
+  }
+  .right-column {
+    padding: 1.5rem 1rem;
+  }
 }

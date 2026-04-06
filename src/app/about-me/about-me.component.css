@@ -1,20 +1,106 @@
 .about-me-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 70vh;
+  width: 100%;
+  padding: 0.5rem 0;
 }
 
-.about-me-text {
-  background: rgba(30, 30, 30, 0.92);
-  padding: 2.5rem 2rem;
-  border-radius: 18px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
-  max-width: 600px;
-  font-family: 'Georgia', 'Times New Roman', Times, serif;
-  font-size: 1.25rem;
-  color: #f3f3f3;
-  line-height: 1.7;
-  text-align: center;
-  letter-spacing: 0.01em;
+.about-card {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 255, 204, 0.12);
+  border-radius: 20px;
+  padding: 1.6rem 1.4rem;
+  box-shadow:
+    0 4px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(0, 255, 204, 0.05) inset;
+  transition: box-shadow 0.3s ease;
 }
+
+.about-card:hover {
+  box-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(0, 255, 204, 0.1),
+    0 0 0 1px rgba(0, 255, 204, 0.1) inset;
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neon-teal);
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 255, 204, 0.15);
+}
+
+.about-text p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+/* Tech Grid */
+.tech-grid-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bf80ff;
+  margin: 0 0 0.6rem;
+}
+
+.tech-items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.tech-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.5rem 0.3rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.25s ease;
+  cursor: default;
+}
+
+.tech-chip .tech-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.tech-chip.teal {
+  background: rgba(0, 255, 204, 0.06);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  color: var(--neon-teal);
+}
+.tech-chip.teal:hover {
+  background: rgba(0, 255, 204, 0.14);
+  box-shadow: 0 0 14px rgba(0, 255, 204, 0.3);
+  transform: translateY(-2px);
+}
+
+.tech-chip.purple {
+  background: rgba(153, 51, 255, 0.06);
+  border: 1px solid rgba(153, 51, 255, 0.2);
+  color: #bf80ff;
+}
+.tech-chip.purple:hover {
+  background: rgba(153, 51, 255, 0.14);
+  box-shadow: 0 0 14px rgba(153, 51, 255, 0.3);
+  transform: translateY(-2px);
+}

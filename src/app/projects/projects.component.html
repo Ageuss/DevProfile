@@ -1,0 +1,43 @@
+<div class="projects-container">
+  <div class="projects-header">
+    <div class="header-node">
+      <span class="header-dot"></span>
+      <span class="header-name">Ageu Oliveira</span>
+    </div>
+    <h2 class="section-title">Meus Projetos</h2>
+    <p class="section-subtitle">Confira alguns dos trabalhos e desafios técnicos que desenvolvi ultimamente.</p>
+  </div>
+
+  <div class="projects-grid">
+    <div *ngFor="let project of projects" 
+         class="project-card" 
+         [ngClass]="'card-' + project.colorClass">
+      
+      <div class="card-glow"></div>
+      
+      <div class="card-content">
+        <div class="card-top">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <div class="project-links">
+            <a [href]="project.githubUrl" target="_blank" class="link-icon" title="View GitHub">
+              <span class="material-icons">code</span>
+            </a>
+            <a *ngIf="project.demoUrl" [href]="project.demoUrl" target="_blank" class="link-icon" title="View Demo">
+              <span class="material-icons">launch</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="project-desc">{{ project.description }}</p>
+
+        <div class="tech-tags">
+          <span *ngFor="let tech of project.technologies" 
+                class="tag" 
+                [ngClass]="project.colorClass">
+            {{ tech }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
